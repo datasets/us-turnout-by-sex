@@ -1,0 +1,288 @@
+{
+  "name": "us-turnout-by-sex",
+  "title": "US voter turnout of women and men since 1964",
+  "description": "American women have voted at a higher rate than men in every presidential election since 1980 and every midterm since 1986; in 1964 men led by 5 points, and in 2024 women led by 3.6 (61% against 57%). The gap is widest among the young: women aged 18 to 24 out-voted men of the same age by 7 points in 2024, while men 65 and over still voted slightly more than women. Reported voting and registration rates by sex, and by sex and age, in every November election from 1964 to 2024, from the US Census Bureau's Current Population Survey.",
+  "keywords": [
+    "voting",
+    "voter turnout",
+    "elections",
+    "gender gap",
+    "women",
+    "men",
+    "registration",
+    "United States",
+    "Census Bureau",
+    "Current Population Survey",
+    "time series"
+  ],
+  "temporalCoverage": "1964/2024",
+  "spatialCoverage": "United States",
+  "citation": "US Census Bureau, Current Population Survey, Voting and Registration Supplement, Historical Table A-1 \"Reported Voting and Registration by Race, Hispanic Origin, Sex and Age Groups: November 1964 to 2024\", retrieved 2026-12-13. Packaged as \"US voter turnout of women and men since 1964\", DataHub, https://datahub.io/core/us-turnout-by-sex.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: work of the US federal government (17 U.S.C. 105). The Census Bureau asks that it be cited as the source.",
+      "path": "https://www.census.gov/about/policies/citation.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Voting and Registration historical time series tables (Table A-1, hst_vote01.xlsx)",
+      "path": "https://www.census.gov/data/tables/time-series/demo/voting-and-registration/voting-historical-time-series.html"
+    },
+    {
+      "title": "Table A-1 spreadsheet",
+      "path": "https://www2.census.gov/programs-surveys/cps/tables/time-series/voting-historical-time-series/hst_vote01.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/turnout-by-sex.csv",
+      "name": "turnout-by-sex",
+      "title": "Reported voting and registration rates by sex, all voting ages",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the November general election, 1964 to 2024."
+          },
+          {
+            "name": "election",
+            "type": "string",
+            "description": "presidential (years divisible by 4) or midterm (congressional elections only)."
+          },
+          {
+            "name": "voted_male",
+            "type": "number",
+            "description": "Percentage of men of voting age who reported voting, total population (citizens and non-citizens). Census CPS Table A-1."
+          },
+          {
+            "name": "voted_female",
+            "type": "number",
+            "description": "Percentage of women of voting age who reported voting, total population. Census CPS Table A-1."
+          },
+          {
+            "name": "voted_gap",
+            "type": "number",
+            "description": "voted_female minus voted_male, percentage points, rounded to 1 decimal. Positive means women voted at a higher rate. Calculated for this dataset."
+          },
+          {
+            "name": "registered_male",
+            "type": "number",
+            "description": "Percentage of men of voting age who reported being registered to vote, total population. From 1966; empty for 1964 (not in the table)."
+          },
+          {
+            "name": "registered_female",
+            "type": "number",
+            "description": "Percentage of women of voting age who reported being registered to vote, total population. From 1966."
+          },
+          {
+            "name": "registered_gap",
+            "type": "number",
+            "description": "registered_female minus registered_male, percentage points, rounded to 1 decimal. Calculated for this dataset."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/turnout-by-sex-and-age.csv",
+      "name": "turnout-by-sex-and-age",
+      "title": "Reported voting and registration rates by sex and age group",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the November general election, 1964 to 2024."
+          },
+          {
+            "name": "election",
+            "type": "string",
+            "description": "presidential (years divisible by 4) or midterm (congressional elections only)."
+          },
+          {
+            "name": "age_group",
+            "type": "string",
+            "description": "Age band: 18 to 24, 25 to 44, 45 to 64, or 65 and over. Before 1972 the youngest band is 21 to 24 in most states (see README)."
+          },
+          {
+            "name": "voted_male",
+            "type": "number",
+            "description": "Percentage of men of voting age who reported voting, total population (citizens and non-citizens). Census CPS Table A-1."
+          },
+          {
+            "name": "voted_female",
+            "type": "number",
+            "description": "Percentage of women of voting age who reported voting, total population. Census CPS Table A-1."
+          },
+          {
+            "name": "voted_gap",
+            "type": "number",
+            "description": "voted_female minus voted_male, percentage points, rounded to 1 decimal. Positive means women voted at a higher rate. Calculated for this dataset."
+          },
+          {
+            "name": "registered_male",
+            "type": "number",
+            "description": "Percentage of men of voting age who reported being registered to vote, total population. From 1966; empty for 1964 (not in the table)."
+          },
+          {
+            "name": "registered_female",
+            "type": "number",
+            "description": "Percentage of women of voting age who reported being registered to vote, total population. From 1966."
+          },
+          {
+            "name": "registered_gap",
+            "type": "number",
+            "description": "registered_female minus registered_male, percentage points, rounded to 1 decimal. Calculated for this dataset."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "age_group"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "turnout-women-men",
+      "title": "Women have out-voted men in every US presidential election since 1980",
+      "description": "Share of women (black) and men (grey) of voting age who reported voting in November elections, 1964 to 2024. Peaks are presidential years, dips midterms.",
+      "resources": [
+        "turnout-by-sex"
+      ],
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 48,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            30,
+            80
+          ],
+          "label": "Reported voting (%)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "voted_male",
+            "stroke": "#8b929d"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "voted_female",
+            "stroke": "#111827"
+          },
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "year": 1980
+              }
+            ],
+            "x": "year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1980,
+                "v": 77,
+                "label": "1980: women's rate passes men's"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start",
+            "dx": 6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1964,
+                "v": 74.5,
+                "label": "Men 72%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1964,
+                "v": 64.5,
+                "label": "Women 67%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "start"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2024,
+                "v": 63.5,
+                "label": "Women 61%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2024,
+                "v": 55,
+                "label": "Men 57%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "fontSize": 11,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    }
+  ]
+}
